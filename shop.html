@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | GreenCare Pharmacy</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Cursor -->
+    <link rel="stylesheet" href="cursor.css">
+
+    <style>
+
+        /* SHOP HERO */
+
+        .shop-hero {
+            padding: 80px 0 50px;
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    #d8ffe4,
+                    transparent 35%
+                );
+        }
+
+        .shop-label {
+            color: #159447;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .shop-hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .shop-hero h1 span {
+            color: #42c76d;
+        }
+
+        .shop-hero p {
+            color: #64786b;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+
+        /* SHOP CONTROLS */
+
+        .shop-controls {
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            border: 1px solid #e3eee6;
+            margin: 30px 0 40px;
+        }
+
+        .shop-search {
+            display: flex;
+            align-items: center;
+            background: #f5fbf7;
+            border-radius: 15px;
+            padding: 5px 15px;
+        }
+
+        .shop-search span {
+            font-size: 1.1rem;
+        }
+
+        .shop-search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 12px;
+        }
+
+        .category-filter,
+        .sort-filter {
+            width: 100%;
+            border: 1px solid #dceae0;
+            padding: 12px 15px;
+            border-radius: 15px;
+            outline: none;
+            color: #315443;
+            background: #fff;
+        }
+
+
+        /* PRODUCT CARD */
+
+        .product-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #e4eee7;
+            border-radius: 30px;
+            overflow: hidden;
+            transition: 0.35s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 25px 50px rgba(25, 100, 50, 0.12);
+        }
+
+
+        /* PRODUCT IMAGE */
+
+        .product-image {
+            height: 230px;
+            background: #effff3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            background: #d4f9df;
+            border-radius: 55% 45% 60% 40%;
+            right: -40px;
+            bottom: -60px;
+        }
+
+        .product-emoji {
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* WISHLIST */
+
+        .wishlist-btn {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: white;
+            font-size: 1.2rem;
+            z-index: 3;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.1);
+        }
+
+
+        /* PRODUCT INFO */
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: #45ad66;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            font-size: 1.15rem;
+            margin: 8px 0;
+        }
+
+        .product-description {
+            color: #78887e;
+            font-size: 0.85rem;
+            min-height: 42px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #123b29;
+        }
+
+        .add-cart {
+            border: none;
+            background: #123b29;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .add-cart:hover {
+            background: #239a4e;
+            transform: translateY(-2px);
+        }
+
+
+        /* PRESCRIPTION NOTICE */
+
+        .prescription-notice {
+            margin-top: 60px;
+            background: #123b29;
+            color: white;
+            border-radius: 35px;
+            padding: 40px;
+        }
+
+        .prescription-notice h3 {
+            margin-bottom: 10px;
+        }
+
+        .prescription-notice p {
+            color: #c4ddcc;
+            margin-bottom: 0;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .shop-hero {
+                padding: 60px 0 30px;
+            }
+
+            .shop-controls {
+                padding: 15px;
+            }
+
+            .product-image {
+                height: 200px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+   
+    <div class="liquid-cursor"></div>
+
+
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+
+                <span class="logo-icon">✚</span>
+                GreenCare
+
+            </a>
+
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="shop.html">
+                            Shop
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">
+                            Categories
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pharmacist.html">
+                            Pharmacist
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="wellness.html">
+                            Wellness
+                        </a>
+                    </li>
+
+                </ul>
+
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <a href="login.html" class="login-link">
+                        Login
+                    </a>
+
+                    <a href="cart.html" class="cart-button">
+                        🛒 Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+
+    <section class="shop-hero">
+
+        <div class="container">
+
+            <span class="shop-label">
+                GREENCARE STORE
+            </span>
+
+            <h1>
+                Find what
+                <span>you need.</span>
+            </h1>
+
+            <p>
+                Browse our healthcare and wellness collection.
+                Search for products or use the filters below
+                to find what you're looking for.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <section class="pb-5">
+
+        <div class="container">
+
+
+            <div class="shop-controls">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-6">
+
+                        <div class="shop-search">
+
+                            <span>🔍</span>
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search products...">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6 col-lg-3">
+
+                        <select
+                            id="categoryFilter"
+                            class="category-filter">
+
+                            <option value="all">
+                                All Categories
+                            </option>
+
+                            <option value="medicines">
+                                Medicines
+                            </option>
+
+                            <option value="vitamins">
+                                Vitamins
+                            </option>
+
+                            <option value="skincare">
+                                Skincare
+                            </option>
+
+                            <option value="baby-care">
+                                Baby Care
+                            </option>
+
+                            <option value="first-aid">
+                                First Aid
+                            </option>
+
+                            <option value="personal-care">
+                                Personal Care
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6 col-lg-3">
+
+                        <select
+                            id="sortFilter"
+                            class="sort-filter">
+
+                            <option value="default">
+                                Sort by
+                            </option>
+
+                            <option value="low">
+                                Price: Low to High
+                            </option>
+
+                            <option value="high">
+                                Price: High to Low
+                            </option>
+
+                            <option value="name">
+                                Name: A-Z
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            
+
+            <div
+                class="row g-4"
+                id="productGrid">
+
+
+                
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="Vitamin C"
+                    data-category="vitamins"
+                    data-price="8500">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('Vitamin C')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                🍊
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                Vitamins
+                            </span>
+
+                            <h3>
+                                Vitamin C
+                            </h3>
+
+                            <p class="product-description">
+                                Daily vitamin C supplement.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦8,500
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('Vitamin C', 8500)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="First Aid Kit"
+                    data-category="first-aid"
+                    data-price="12000">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('First Aid Kit')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                🩹
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                First Aid
+                            </span>
+
+                            <h3>
+                                First Aid Kit
+                            </h3>
+
+                            <p class="product-description">
+                                Essential household first aid kit.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦12,000
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('First Aid Kit', 12000)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="Moisturizing Cream"
+                    data-category="skincare"
+                    data-price="6500">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('Moisturizing Cream')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                🧴
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                Skincare
+                            </span>
+
+                            <h3>
+                                Moisturizing Cream
+                            </h3>
+
+                            <p class="product-description">
+                                Gentle everyday skin moisturizer.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦6,500
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('Moisturizing Cream', 6500)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="Baby Lotion"
+                    data-category="baby-care"
+                    data-price="5500">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('Baby Lotion')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                👶
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                Baby Care
+                            </span>
+
+                            <h3>
+                                Baby Lotion
+                            </h3>
+
+                            <p class="product-description">
+                                Gentle daily baby skincare.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦5,500
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('Baby Lotion', 5500)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="Pain Relief Balm"
+                    data-category="medicines"
+                    data-price="3500">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('Pain Relief Balm')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                💊
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                Medicines
+                            </span>
+
+                            <h3>
+                                Pain Relief Balm
+                            </h3>
+
+                            <p class="product-description">
+                                Topical balm for everyday aches.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦3,500
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('Pain Relief Balm', 3500)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="Multivitamin"
+                    data-category="vitamins"
+                    data-price="9500">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('Multivitamin')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                💚
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                Vitamins
+                            </span>
+
+                            <h3>
+                                Multivitamin
+                            </h3>
+
+                            <p class="product-description">
+                                Everyday multivitamin supplement.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦9,500
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('Multivitamin', 9500)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+        
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="Hand Sanitizer"
+                    data-category="personal-care"
+                    data-price="2500">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('Hand Sanitizer')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                🧼
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                Personal Care
+                            </span>
+
+                            <h3>
+                                Hand Sanitizer
+                            </h3>
+
+                            <p class="product-description">
+                                Convenient hand hygiene essential.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦2,500
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('Hand Sanitizer', 2500)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                
+
+                <div
+                    class="col-sm-6 col-lg-4 col-xl-3 product-item"
+                    data-name="Face Cleanser"
+                    data-category="skincare"
+                    data-price="7200">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <button
+                                class="wishlist-btn"
+                                onclick="addWishlist('Face Cleanser')">
+
+                                ♡
+
+                            </button>
+
+                            <span class="product-emoji">
+                                🫧
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <span class="product-category">
+                                Skincare
+                            </span>
+
+                            <h3>
+                                Face Cleanser
+                            </h3>
+
+                            <p class="product-description">
+                                Gentle cleanser for everyday use.
+                            </p>
+
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ₦7,200
+                                </span>
+
+                                <button
+                                    class="add-cart"
+                                    onclick="addToCart('Face Cleanser', 7200)">
+
+                                    + Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        
+
+            <div
+                id="noResults"
+                class="text-center py-5"
+                style="display:none;">
+
+                <div style="font-size:4rem;">
+                    🔎
+                </div>
+
+                <h3>
+                    No products found
+                </h3>
+
+                <p class="text-muted">
+                    Try another search or category.
+                </p>
+
+            </div>
+
+
+            <div class="prescription-notice">
+
+                <h3>
+                    💚 Need a prescription medicine?
+                </h3>
+
+                <p>
+                    Some medicines require a valid prescription
+                    and professional review. Speak with a
+                    pharmacist if you need assistance.
+                </p>
+
+                <a
+                    href="pharmcist.html"
+                    class="btn btn-light mt-3">
+
+                    Talk to a Pharmacist
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <h4>
+                        <span class="logo-icon">✚</span>
+                        GreenCare
+                    </h4>
+
+                    <p>
+                        Making healthcare simpler,
+                        safer and easier to access.
+                    </p>
+
+                </div>
+
+
+                <div class="col-6 col-lg-2">
+
+                    <h6>
+                        Shop
+                    </h6>
+
+                    <a href="shop.html">
+                        All Products
+                    </a>
+
+                    <a href="categories.html">
+                        Categories
+                    </a>
+
+                    <a href="wishlist.html">
+                        Wishlist
+                    </a>
+
+                </div>
+
+
+                <div class="col-6 col-lg-2">
+
+                    <h6>
+                        Help
+                    </h6>
+
+                    <a href="pharmacist.html">
+                        Pharmacist
+                    </a>
+
+                    <a href="faq.html">
+                        FAQ
+                    </a>
+
+                    <a href="contact.html">
+                        Contact
+                    </a>
+
+                </div>
+
+
+                <div class="col-6 col-lg-2">
+
+                    <h6>
+                        Company
+                    </h6>
+
+                    <a href="about.html">
+                        About Us
+                    </a>
+
+                    <a href="wellness.html">
+                        Wellness
+                    </a>
+
+                    <a href="delivery.html">
+                        Delivery
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                © 2026 GreenCare Pharmacy.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Bootstrap JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Cursor -->
+
+    <script>
+const cursor = document.querySelector(".liquid-cursor");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let cursorX = 0;
+let cursorY = 0;
+
+
+/* GET MOUSE POSITION */
+
+document.addEventListener("mousemove", function(event) {
+
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+
+});
+
+
+/* SMOOTH MOVEMENT */
+
+function animateCursor() {
+
+    cursorX += (mouseX - cursorX) * 0.15;
+    cursorY += (mouseY - cursorY) * 0.15;
+
+    cursor.style.left = cursorX + "px";
+    cursor.style.top = cursorY + "px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+
+/* HOVER EFFECT */
+
+const hoverElements = document.querySelectorAll(
+    "a, button, input, .category-card"
+);
+
+hoverElements.forEach(function(element) {
+
+    element.addEventListener("mouseenter", function() {
+        document.body.classList.add("cursor-hover");
+    });
+
+    element.addEventListener("mouseleave", function() {
+        document.body.classList.remove("cursor-hover");
+    });
+
+});
+
+
+/* CLICK EFFECT */
+
+document.addEventListener("mousedown", function() {
+
+    document.body.classList.add("cursor-click");
+
+});
+
+document.addEventListener("mouseup", function() {
+
+    document.body.classList.remove("cursor-click");
+
+});
+</script>
+
+
+    <!-- SHOP JAVASCRIPT -->
+
+    <script>
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+        const sortFilter =
+            document.getElementById("sortFilter");
+
+        const productGrid =
+            document.getElementById("productGrid");
+
+        const noResults =
+            document.getElementById("noResults");
+
+
+        function filterProducts() {
+
+            const search =
+                searchInput.value.toLowerCase();
+
+            const category =
+                categoryFilter.value;
+
+            const products =
+                Array.from(
+                    document.querySelectorAll(".product-item")
+                );
+
+
+            let visibleProducts = [];
+
+
+            products.forEach(function(product) {
+
+                const name =
+                    product.dataset.name.toLowerCase();
+
+                const productCategory =
+                    product.dataset.category;
+
+
+                const matchesSearch =
+                    name.includes(search);
+
+                const matchesCategory =
+                    category === "all" ||
+                    productCategory === category;
+
+
+                if (
+                    matchesSearch &&
+                    matchesCategory
+                ) {
+
+                    product.style.display = "";
+
+                    visibleProducts.push(product);
+
+                } else {
+
+                    product.style.display = "none";
+
+                }
+
+            });
+
+
+            sortProducts(visibleProducts);
+
+
+            if (visibleProducts.length === 0) {
+
+                noResults.style.display = "block";
+
+            } else {
+
+                noResults.style.display = "none";
+
+            }
+
+        }
+
+
+        function sortProducts(products) {
+
+            const sort =
+                sortFilter.value;
+
+
+            if (sort === "default") {
+                return;
+            }
+
+
+            products.sort(function(a, b) {
+
+                if (sort === "low") {
+
+                    return Number(a.dataset.price) -
+                           Number(b.dataset.price);
+
+                }
+
+
+                if (sort === "high") {
+
+                    return Number(b.dataset.price) -
+                           Number(a.dataset.price);
+
+                }
+
+
+                if (sort === "name") {
+
+                    return a.dataset.name.localeCompare(
+                        b.dataset.name
+                    );
+
+                }
+
+            });
+
+
+            products.forEach(function(product) {
+
+                productGrid.appendChild(product);
+
+            });
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            filterProducts
+        );
+
+
+        categoryFilter.addEventListener(
+            "change",
+            filterProducts
+        );
+
+
+        sortFilter.addEventListener(
+            "change",
+            filterProducts
+        );
+
+
+        /* READ CATEGORY FROM URL */
+
+        const urlParams =
+            new URLSearchParams(window.location.search);
+
+        const selectedCategory =
+            urlParams.get("category");
+
+
+        if (selectedCategory) {
+
+            categoryFilter.value =
+                selectedCategory;
+
+            filterProducts();
+
+        }
+
+
+        /* CART */
+
+        function addToCart(name, price) {
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem("greencareCart")
+                ) || [];
+
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+
+            localStorage.setItem(
+                "greencareCart",
+                JSON.stringify(cart)
+            );
+
+
+            alert(
+                name + " has been added to your cart!"
+            );
+
+        }
+
+
+        /* WISHLIST */
+
+        function addWishlist(name) {
+
+            let wishlist =
+                JSON.parse(
+                    localStorage.getItem("greencareWishlist")
+                ) || [];
+
+
+            if (!wishlist.includes(name)) {
+
+                wishlist.push(name);
+
+                localStorage.setItem(
+                    "greencareWishlist",
+                    JSON.stringify(wishlist)
+                );
+
+                alert(
+                    name + " has been added to your wishlist!"
+                );
+
+            } else {
+
+                alert(
+                    name + " is already in your wishlist."
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

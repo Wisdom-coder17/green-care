@@ -1,0 +1,68 @@
+/* HIDE THE NORMAL CURSOR */
+body {
+    cursor: none;
+}
+
+/* LIQUID CURSOR */
+.liquid-cursor {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    background: #8ff5ad;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+
+    transform: translate(-50%, -50%);
+
+    box-shadow:
+        0 0 10px rgba(80, 220, 120, 0.5),
+        0 0 25px rgba(80, 220, 120, 0.3);
+
+    transition:
+        width 0.2s ease,
+        height 0.2s ease,
+        border-radius 0.3s ease;
+}
+
+/* INNER GLOW */
+
+.liquid-cursor::after {
+    content: "";
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    background: white;
+    border-radius: 50%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0.8;
+}
+
+
+/* HOVER EFFECT */
+
+body.cursor-hover .liquid-cursor {
+    width: 45px;
+    height: 45px;
+
+    background: rgba(143, 245, 173, 0.45);
+
+    border-radius: 40% 60% 55% 45%;
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* CLICK EFFECT */
+
+body.cursor-click .liquid-cursor {
+    width: 15px;
+    height: 15px;
+}
